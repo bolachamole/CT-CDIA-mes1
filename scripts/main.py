@@ -1,52 +1,107 @@
+import os
+os.environ["HF_HUB_DISABLE_XET"] = "1"
+os.environ["HF_HUB_DOWNLOAD_TIMEOUT"] = "30"
+
 from Modelo import Modelo
-from metricas import jaccard, perplexity, self_bleu, distinct_n
+from metricas import *
 import json
 import pandas as pd
+import re
+
+def limpa_JSON(resp):
+    resp = resp.strip()
+    if (resp.startswith("```json")):
+        resp = resp.replace("```json", '')
+    if (resp.endswith("```")):
+        resp = resp.replace("```", '')
+    try:
+        return json.loads(resp)
+    except json.JSONDecodeError:
+        out = []
+        for l in resp.splitlines():
+            l_strip, igual = l.strip(), l != l.lstrip()
+            m = re.match(r'"(\d+)":\s*-$', l_strip)
+            if m: # "N": - -> "N": {
+                out.append(f'"{m.group(1)}": {{')
+            elif (igual and l_strip == '-'):
+                out.append("},")
+            elif (not re.fullmatch(r'[\W_]*(json)?[\W_]*', l_strip)):
+                out.append(l)
+        resp = '\n'.join(out)
+        resp = re.sub(r'\}(\s*\n\s*")', r"},\1", resp) # } ... -> }, ...
+        if (not resp.startswith('{')):
+            resp = '{' + resp
+        resp = resp.rstrip(',')
+        # fecha as chaves
+        bal, dentro_str, escape = 0, False, False
+        for char in resp:
+            if (escape): escape = False
+            elif (char == '\\'):
+                escape = True
+            elif (char == '"'): # quando entra na string vira True, quando sai vira False
+                dentro_str = not dentro_str
+            elif (not dentro_str):
+                bal += (char == '{') - (char == '}') # ser { aumenta, ser } diminui
+        resp += '}' * max(0, bal)
+        return json.loads(resp)
 
 def main():
-    modelos = ["deepseek-ai/deepseek-v4-pro", "z-ai/glm-5.1", "meta/llama-4-maverick-17b-128e-instruct"]
+    modelos = ["CEIA-UFG/Gemma-3-Gaia-PT-BR-4b-it", "Qwen/Qwen3.8-27B", "meta-models/Muse-Glimmer-30B"]
 
     # lê as mensagens
     with open("data/prompts.json", 'r') as p:
         prompts = json.load(p)
         mensagens = prompts.get('2')
+        mensagens = "\n".join(f"{i+1}. {m}" for i, m in enumerate(mensagens.splitlines()))
     tipos = prompts.get('1').keys()
     jac = {k: [] for k in tipos}
     perp = {k: [] for k in tipos}
     sb = {k: [] for k in tipos}
     dst1 = {k: [] for k in tipos}
     dst2 = {k: [] for k in tipos}
+    model, tokenizer = carrega_modelo()
 
     # testa as configurações em cada modelo
     for m in modelos:
-        print("Testando modelo", m)
+        print(f"\nTestando modelo {m}\n")
         llm = Modelo(m)
         for k,v in prompts.get('1').items():
             prompt = f"{v}{mensagens}"
-            resposta = llm.respondePrompt(prompt)
-            if (resposta):
-                if (resposta.startswith("```json")):
-                    resposta = resposta.replace("```json", '')
-                if (resposta.endswith("```")):
-                    resposta = resposta.replace("```", '')
-                print("\nRespostas obtida com sucesso para", k)
-                nome_arq = f"results/{m.replace('/','_')}_{k}.json"
-                with open(nome_arq, 'w') as arq:
-                    arq.write(resposta)
-                # roda as métricas automáticas
-                resposta = json.loads(resposta)
-                if (k == "base"):
-                    resps = list(resposta.values())
+            tentativa = 0
+            while (tentativa < 3):
+                resposta = llm.respondePrompt(prompt)
+                if (resposta):
+                    nome_arq = f"results/{m.replace('/','_')}_{k}"
+                    with open(f"{nome_arq}.json", 'w') as arq:
+                        arq.write(resposta)
+                    try:
+                        resposta = limpa_JSON(resposta)
+                        with open(f"{nome_arq}_limpo.json", 'w') as arq:
+                            arq.write(json.dumps(resposta))
+                        # roda as métricas automáticas
+                        if (k == "base"):
+                            resps = list(resposta.values())
+                        else:
+                            resps = []
+                            for i in range(1,26):
+                                for j in range(1,6):
+                                    resps.append(resposta.get(str(i)).get(str(j))[0])
+                        jac[k].append(round(jaccard(resps), 4))
+                        perp[k].append(round(perplexity(resps, model, tokenizer), 4))
+                        sb[k].append(round(self_bleu(resps), 4))
+                        dst1[k].append(round(distinct_n(resps, 1), 4))
+                        dst2[k].append(round(distinct_n(resps, 2), 4))
+                        tentativa = 4
+                        print(f"\nRespostas obtida com sucesso para {k}")
+                    except Exception as erro:
+                        tentativa += 1
+                        print(f"\n{k}: {erro}. {tentativa+1}a tentativa.\n")
                 else:
-                    resps = []
-                    for i in range(1,21):
-                        for j in range(1,4):
-                            resps.append(resposta.get(str(i)).get(str(j))[0])
-                jac[k].append(jaccard(resps))
-                perp[k].append(perplexity(resps))
-                sb[k].append(self_bleu(resps))
-                dst1[k].append(distinct_n(resps, 1))
-                dst2[k].append(distinct_n(resps, 2))
+                    tentativa += 1
+                    print(f"\nResposta não obtida para {k}. {tentativa+1}a tentativa.\n")
+            if (tentativa == 3):
+                raise Exception
+        llm.libera()
 
     # faz uma tabela para comparar as métricas
     d = {

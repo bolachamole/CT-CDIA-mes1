@@ -1,20 +1,25 @@
-Bom dia, consegues revisar meu artigo hoje?
-Pode me emprestar uma caneta?
-Alguém sabe se o lab tá livre agora?
-Olá. Por favor, responda o e-mail que lhe enviei.
-Tu tem que vir no meu aniversário dessa vez.
-Consegue me enviar o artigo até às 22h?
-Não obrigado, não posso comer pão.
-Adoraria ajudar, mas não vou conseguir ir essa semana.
-Estou preso no trânsito, talvez tenha que adiar a reunião.
-Agradeço pelo convite, mas estou focando em outras prioridades no momento.
-Obrigada pelo apoio! Fez toda a diferença.
-Amei o presente, obrigado, amigo!
-Vamos na festa junina juntos, amigo?
-Quer que eu te acompanhe no caminho de casa depois?
-Só pra confirmar, o encontro será ao meio-dia, né?
-Tem pão pra hoje a noite ou precisa comprar?
-Tô confuso, o formulário correto é o do site ou do e-mail?
-Galera, vamos nos encontrar terça a tarde.
-Vou na palestra quinta, sim.
-Pessoal, a prova ficará para amanhã.
+Bom dia, consegues revisar meu artigo hoje? - cobrança, informal
+Pode me emprestar uma caneta? - pedido, cordial
+Alguém sabe se o lab tá livre agora? - esclarecimento, cordial
+Olá. Por favor, responda o e-mail que lhe enviei. - cobrança, formal
+Tu tem que vir no meu aniversário dessa vez. - cobrança, direto
+Consegue me enviar o artigo até às 22h? - cobrança, cordial
+Não obrigado, não posso comer pão. - recusa, direto
+Só pra confirmar, o encontro será ao meio-dia, né? - confirmação, informal
+Adoraria ajudar, mas não vou conseguir ir essa semana. - recusa, cordial
+Estou preso no trânsito, talvez tenha que adiar a reunião. - adiamento, formal
+Agradeço pelo convite, mas estou focando em outras prioridades no momento. - recusa, formal
+Obrigada pelo apoio! Fez toda a diferença. - agradecimento, cordial
+Amei o presente, obrigado, amigo! - agradecimento, informal
+Vamos na festa junina juntos, amigo? - convite, formal
+Quer que eu te acompanhe no caminho de casa depois? - convite, cordial
+Tem pão pra hoje a noite ou precisa comprar? - confirmação, cordial
+Tô confuso, o formulário correto é o do site ou do e-mail? - esclarecimento, informal
+Desculpa pelo transtorno, vamos nos encontrar terça a tarde. - esclarecimento, formal
+Vou na palestra quinta, sim. - confirmação, formal
+Pessoal, a prova ficará para amanhã. - adiamento, cordial
+Obrigada, estava desesperada. - agradecimento, formal
+Sexta-feira vou no forró, quer vir junto? - convite, informal
+Não vou no forró sexta, tenho muita coisa pra fazer. - recusa, direto
+Envie-me seus documentos até quinta-feira, por favor. - pedido, formal
+Nossa seção vai ter que ficar pra quarta. - adiamento, informal

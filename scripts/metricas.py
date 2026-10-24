@@ -1,6 +1,7 @@
 from nltk.util import ngrams
 from nltk.translate.bleu_score import sentence_bleu, SmoothingFunction
 from transformers import AutoModelForCausalLM, AutoTokenizer
+from typing import Any
 import torch
 
 def tokeniza(texto):
@@ -12,35 +13,52 @@ def jaccard(respostas):
     a = set(tokeniza(texto1))
     c = a
     for i in range(1, len(respostas)):
-        b = set((respostas[i]))
+        b = set(tokeniza(respostas[i]))
         a = a.intersection(b)
         c = c.union(b)
     if(len(c) != 0):
         return len(a) / len(c)
     return 0
 
-def perplexity(respostas, modelo="gpt2"):
-    texto = ' '.join(respostas)
+def carrega_modelo(modelo="pierreguillou/gpt2-small-portuguese"):
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    model = AutoModelForCausalLM.from_pretrained(modelo).to(device)
+    model : Any = AutoModelForCausalLM.from_pretrained(modelo)
+    model = model.to(device)
     tokenizer = AutoTokenizer.from_pretrained(modelo)
     tokenizer.pad_token = tokenizer.eos_token
+    return model, tokenizer
 
+def perplexity(respostas, model, tokenizer):
+    texto = ' '.join(respostas)
     encodings = tokenizer(texto, return_tensors="pt").to(model.device)
     input_ids = encodings.input_ids
-    target_ids = input_ids.clone()
-   
-    with torch.no_grad():
-        outputs = model(input_ids, labels=target_ids)
-    return torch.exp(outputs.loss).item()
+    seq_len = input_ids.size(1)
+    max_len = model.config.n_positions
+    stride = max_len // 2
+    lls = []
+    end_loc = 0
+    for i in range(0, seq_len, stride):
+        begin_loc = max(i + stride - max_len, 0)
+        end_loc = min(i + stride, seq_len)
+        trg_len = end_loc - i
+        janela = input_ids[:, begin_loc:end_loc]
+        target_ids = janela.clone()
+        target_ids[:, :-trg_len] = -100
+        with torch.no_grad():
+            outputs = model(janela, labels=target_ids)
+        lls.append(outputs.loss * trg_len)
+    return (torch.stack(lls).sum() / end_loc).exp().item()
 
 def self_bleu(respostas):
     score = []
     for i in range(len(respostas)):
         hipotese = tokeniza(respostas[i])
-        referencias = [tokeniza(r) for r in respostas if r != respostas[i]]
+        referencias = []
+        for j in range(len(respostas)):
+            if (i != j): referencias.append(tokeniza(respostas[j]))
         chencherry = SmoothingFunction()
-        score.append(sentence_bleu(referencias, hipotese, smoothing_function=chencherry.method1))
+        if (referencias != []):
+            score.append(sentence_bleu(referencias, hipotese, smoothing_function=chencherry.method1))
     if (len(score) != 0):
         return sum(score) / len(score)
     return 0
