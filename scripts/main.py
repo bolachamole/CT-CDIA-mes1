@@ -23,10 +23,12 @@ def limpa_JSON(resp):
             m = re.match(r'"(\d+)":\s*-$', l_strip)
             if m: # "N": - -> "N": {
                 out.append(f'"{m.group(1)}": {{')
-            elif (igual and l_strip == '-'):
+            elif (igual and re.fullmatch(r'-[\W_]*', l_strip)):
                 out.append("},")
             elif (not re.fullmatch(r'[\W_]*(json)?[\W_]*', l_strip)):
                 out.append(l)
+            elif re.search(r'"\s+0\.\d', l_strip): # se faltou vírgula dentro do dicionário
+                out.append(re.sub(r'"\s+(0\.\d+\])', r'", \1', l))
         resp = '\n'.join(out)
         resp = re.sub(r'\}(\s*\n\s*")', r"},\1", resp) # } ... -> }, ...
         if (not resp.startswith('{')):
