@@ -36,7 +36,7 @@ class Modelo:
                     do_sample=True,
                     pad_token_id=self.tokenizer.pad_token_id or self.tokenizer.eos_token_id
                 )
-            return self.tokenizer.decode(resposta[0][input["input_ids"].shape[1]:], skip_special_tokens=True).strip()
+            return self.tokenizer.decode(resposta[0][input["input_ids"].shape[1]:], skip_special_tokens=False).strip()
         except Exception as erro:
             print(erro)
         return None

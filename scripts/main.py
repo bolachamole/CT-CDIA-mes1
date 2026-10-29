@@ -11,9 +11,12 @@ import re
 def limpa_JSON(resp):
     resp = resp.strip()
     if (resp.startswith("```json")):
-        resp = resp.replace("```json", '')
+        resp = resp[len("```json"):]
+    if (resp.startswith("```")):
+        resp = resp[3:]
     if (resp.endswith("```")):
-        resp = resp.replace("```", '')
+        resp = resp[:-3]
+    resp = resp.strip()
     try:
         return json.loads(resp)
     except json.JSONDecodeError:
@@ -27,7 +30,7 @@ def limpa_JSON(resp):
                 out.append("},")
             elif (not re.fullmatch(r'[\W_]*(json)?[\W_]*', l_strip)):
                 out.append(l)
-            elif re.search(r'"\s+0\.\d', l_strip): # se faltou vírgula dentro do dicionário
+            elif (re.search(r'"\s+0\.\d', l_strip)): # se faltou vírgula dentro do dicionário
                 out.append(re.sub(r'"\s+(0\.\d+\])', r'", \1', l))
         resp = '\n'.join(out)
         resp = re.sub(r'\}(\s*\n\s*")', r"},\1", resp) # } ... -> }, ...
@@ -74,11 +77,15 @@ def main():
                 resposta = llm.respondePrompt(prompt)
                 if (resposta):
                     nome_arq = f"results/{m.replace('/','_')}_{k}"
-                    with open(f"{nome_arq}.json", 'w') as arq:
-                        arq.write(resposta)
+                    # busca inicio e fim da mensagem pra tirar qualquer CoT que veio apesar do enable_thinking=False (o muse glimmer faz isso...)
+                    fim = re.compile(r"<\|?(?:end_of_turn|im_end|eot)\|?>")
+                    resposta = re.split(fim, resposta, maxsplit=1)[0].strip()
+                    ini = re.compile(r"<\|?(?:message)\|?>")
+                    match = list(ini.finditer(resposta))
+                    respota = resposta[match[-1].end():].strip()
                     try:
                         resposta = limpa_JSON(resposta)
-                        with open(f"{nome_arq}_limpo.json", 'w') as arq:
+                        with open(f"{nome_arq}.json", 'w') as arq:
                             arq.write(json.dumps(resposta))
                         # roda as métricas automáticas
                         if (k == "base"):
@@ -97,6 +104,8 @@ def main():
                         print(f"\nRespostas obtida com sucesso para {k}")
                     except Exception as erro:
                         tentativa += 1
+                        with open(f"{nome_arq}_err.json", 'w') as arq:
+                            arq.write(resposta)
                         print(f"\n{k}: {erro}. {tentativa+1}a tentativa.\n")
                 else:
                     tentativa += 1
