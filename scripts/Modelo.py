@@ -24,7 +24,8 @@ class Modelo:
                     add_generation_prompt=True,
                     return_dict=True,
                     return_tensors="pt",
-                    enable_thinking=False
+                    enable_thinking=False,
+                    reasoning_strength="low"
                 )
             else:
                 input = self.tokenizer(prompt, return_tensors="pt")

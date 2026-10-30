@@ -82,7 +82,7 @@ def main():
                     resposta = re.split(fim, resposta, maxsplit=1)[0].strip()
                     ini = re.compile(r"<\|?(?:message)\|?>")
                     match = list(ini.finditer(resposta))
-                    respota = resposta[match[-1].end():].strip()
+                    if (match): resposta = resposta[match[-1].end():].strip()
                     try:
                         resposta = limpa_JSON(resposta)
                         with open(f"{nome_arq}.json", 'w') as arq:
@@ -105,7 +105,7 @@ def main():
                     except Exception as erro:
                         tentativa += 1
                         with open(f"{nome_arq}_err.json", 'w') as arq:
-                            arq.write(resposta)
+                            arq.write(str(resposta))
                         print(f"\n{k}: {erro}. {tentativa+1}a tentativa.\n")
                 else:
                     tentativa += 1
