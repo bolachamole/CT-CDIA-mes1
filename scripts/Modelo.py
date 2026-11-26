@@ -8,9 +8,8 @@ class Modelo:
     def __init__(self, nome_modelo):
         try:
             snapshot_download(nome_modelo, local_files_only=True)
-        except Exception:
-            snapshot_download(nome_modelo, max_workers=4)
-        self.tokenizer = AutoTokenizer.from_pretrained(nome_modelo)
+        finally:
+            self.tokenizer = AutoTokenizer.from_pretrained(nome_modelo)
         device = "cuda" if torch.cuda.is_available() else "cpu"
         modelo: Any = AutoModelForMultimodalLM.from_pretrained(nome_modelo, dtype="bfloat16")
         self.modelo = modelo.to(device)
