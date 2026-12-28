@@ -1,4 +1,4 @@
 ,Jaccard (Baseline),Jaccard (VS simples),Jaccard (VS agressivo),Perplexity (Baseline),Perplexity (VS simples),Perplexity (VS agressivo),Self-Bleu (Baseline),Self-Bleu (VS simples),Self-Bleu (VS agressivo),Distinct-1 (Baseline),Distinct-1 (VS simples),Distinct-1 (VS agressivo),Distinct-2 (Baseline),Distinct-2 (VS simples),Distinct-2 (VS agressivo)
-CEIA-UFG/Gemma-3-Gaia-PT-BR-4b-it,0.0588,0.0,0.0,110.9675,26.5639,34.5055,0.4809,0.8244,0.8027,0.0496,0.0143,0.0152,0.3173,0.1184,0.1223
-Qwen/Qwen3.8-27B,0.0968,0.0,0.0,84.7016,48.8077,33.3772,0.6056,0.8051,0.7767,0.0364,0.016,0.0213,0.2585,0.1308,0.1599
-meta-models/Muse-Glimmer-30B,0.0294,0.0,0.0,161.9445,226.8703,207.0064,0.4288,0.7602,0.7936,0.0559,0.0175,0.016,0.3509,0.1531,0.1398
+CEIA-UFG/Gemma-3-Gaia-PT-BR-4b-it,0.0857,0.0,0.0,101.9042,33.2755,33.1837,0.5233,0.8083,0.8088,0.0494,0.0137,0.0153,0.3168,0.1156,0.1217
+Qwen/Qwen3.8-27B,0.0909,0.0,0.0,71.038,34.9325,40.9557,0.6097,0.8166,0.7711,0.0363,0.0175,0.0198,0.2541,0.1317,0.1538
+meta-models/Muse-Glimmer-30B,0.0312,0.0,0.0,123.5301,74.2868,177.1028,0.458,0.7795,0.7807,0.0558,0.0165,0.0156,0.3654,0.1301,0.1295
