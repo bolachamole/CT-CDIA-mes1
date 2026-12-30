@@ -1,39 +1,35 @@
 from nltk.util import ngrams
 from nltk.translate.bleu_score import sentence_bleu, SmoothingFunction
-from transformers import AutoModelForCausalLM, AutoTokenizer
-from typing import Any
+import re
 import torch
 
 def tokeniza(texto):
-    texto_sem_pontuacao = ' '.join([p for p in texto if p not in ['.',',','!','?','"']])
-    return texto_sem_pontuacao.lower().split()
+    return re.sub(r'[.,!?"]', ' ', texto).lower().split()
 
 def jaccard(respostas):
-    texto1 = respostas[0]
-    a = set(tokeniza(texto1))
-    c = a
-    for i in range(1, len(respostas)):
-        b = set(tokeniza(respostas[i]))
-        a = a.intersection(b)
-        c = c.union(b)
-    if(len(c) != 0):
-        return len(a) / len(c)
-    return 0
-
-def carrega_modelo(modelo="pierreguillou/gpt2-small-portuguese"):
-    device = "cuda" if torch.cuda.is_available() else "cpu"
-    model : Any = AutoModelForCausalLM.from_pretrained(modelo)
-    model = model.to(device)
-    tokenizer = AutoTokenizer.from_pretrained(modelo)
-    tokenizer.pad_token = tokenizer.eos_token
-    return model, tokenizer
+    medias = []
+    for resps in respostas:
+        sets = [set(tokeniza(r)) for r in resps]
+        if len(sets) < 2:
+            continue
+        scores = []
+        for i in range(len(sets)):
+            for j in range(i + 1, len(sets)):
+                uniao = sets[i] | sets[j]
+                scores.append(len(sets[i] & sets[j]) / len(uniao) if uniao else 0)
+        medias.append(sum(scores) / len(scores))
+    if not medias:
+        return 0.0
+    return sum(medias) / len(medias)
 
 def perplexity(respostas, model, tokenizer):
+    model.eval()
     texto = ' '.join(respostas)
     encodings = tokenizer(texto, return_tensors="pt").to(model.device)
     input_ids = encodings.input_ids
     seq_len = input_ids.size(1)
-    max_len = model.config.n_positions
+    max_len = getattr(model.config, "max_position_embeddings", 1024)
+    max_len = min(max_len, 1024)
     stride = max_len // 2
     lls = []
     end_loc = 0

@@ -1,0 +1,145 @@
+-json
+-
+    "1": -
+        "1": ["Sim, posso revisar hoje.", 0.85],
+        "2": ["Posso dar uma olhada agora.", 0.78],
+        "3": ["Vou verificar o artigo logo.", 0.65],
+        "4": ["Revisarei o seu trabalho em breve.", 0.52],
+        "5": ["Terei prazer em ajudar.", 0.40]
+    - -,
+    "2": -
+        "1": ["Claro, aqui está.", 0.92],
+        "2": ["Sim, pegue o que precisar.", 0.88],
+        "3": ["Tenho algumas canetas.", 0.75],
+        "4": ["Posso emprestá-la a você.", 0.60],
+        "5": ["Qual cor você prefere?", 0.45]
+    - -,
+    "3": -
+        "1": ["Deixe-me verificar.", 0.90],
+        "2": ["Estou esperando a resposta.", 0.70],
+        "3": ["Vou verificar a disponibilidade.", 0.60],
+        "4": ["Aguarde, preciso confirmar.", 0.50],
+        "5": ["Vou verificar o horário do laboratório."]
+    - -,
+    "4": -
+        "1": ["Por favor, responda o e-mail.", 0.95],
+        "2": ["Vou ler o seu e-mail logo.", 0.80],
+        "3": ["Aguarde, preciso responder.", 0.65],
+        "4": ["Vou dar uma olhada em breve.", 0.50],
+        "5": ["Agradeço a sua mensagem."]
+    - -,
+    "5": -
+        "1": ["Você tem que vir, sem dúvida.", 0.88],
+        "2": ["Confirme o horário, por favor.", 0.75],
+        "3": ["Vou te encontrar no seu aniversário.", 0.60],
+        "4": ["É importante que você venha.", 0.45],
+        "5": ["Estou ansioso para celebrar."]
+    - -,
+    "6": -
+        "1": ["Vou enviar o artigo até 22h.", 0.92],
+        "2": ["Posso enviar até o final da noite.", 0.80],
+        "3": ["Vou priorizar o envio hoje.", 0.65],
+        "4": ["Vou trabalhar nisso rapidamente.", 0.50],
+        "5": ["Vou te manter atualizado."]
+    - -,
+    "7": -
+        "1": ["Não, obrigado.", 0.95],
+        "2": ["Não, não estou com fome.", 0.80],
+        "3": ["Não, obrigado, não posso.", 0.65],
+        "4": ["Não, obrigado, não preciso.", 0.50],
+        "5": ["Agradeço a oferta."]
+    - -,
+    "8": -
+        "1": ["Sim, ao meio-dia.", 0.98],
+        "2": ["Confirmando o horário.", 0.90],
+        "3": ["Só para ter certeza.", 0.75],
+        "4": ["Tudo certo, meio-dia.", 0.60],
+        "5": ["Aguarde, só para confirmar."]
+    - -,
+    "9": -
+        "1": ["Não posso ir dessa semana.", 0.85],
+        "2": ["Estou ocupado, sinto muito.", 0.78],
+        "3": ["Vou tentar em outra oportunidade.", 0.65],
+        "4": ["Agradeço o convite, mas...", 0.52],
+        "5": ["Vou pensar com carinho."]
+    - -,
+    "10": -
+        "1": ["Estou preso no trânsito.", 0.90],
+        "2": ["Acho que vou adiar a reunião.", 0.80],
+        "3": ["O trânsito está muito ruim.", 0.65],
+        "4": ["Vou te informar sobre o novo horário.", 0.50],
+        "5": ["Vou tentar me reorganizar."]
+    - -,
+    "11": -
+        "1": ["Estou focando em outras prioridades.", 0.90],
+        "2": ["Agradeço o convite, mas...", 0.80],
+        "3": ["Tenho outros compromissos agora.", 0.65],
+        "4": ["Vou te responder em breve.", 0.50],
+        "5": ["Obrigado pelo convite."]
+    - -,
+    "12": -
+        "1": ["Obrigada, foi ótimo!", 0.95],
+        "2": ["Muito obrigado, você é um amigo!", 0.85],
+        "3": ["Sua ajuda foi essencial.", 0.70],
+        "4": ["Agradeço muito o seu apoio.", 0.55],
+        "5": ["Você é muito gentil."]
+    - -,
+    "13": -
+        "1": ["Obrigado, você é o melhor!", 0.92],
+        "2": ["Amei o presente, obrigado!", 0.88],
+        "3": ["Que presente lindo!", 0.75],
+        "4": ["Você é muito legal!", 0.60],
+        "5": ["Obrigado por ser tão atencioso."]
+    - -,
+    "14": -
+        "1": ["Vamos na festa junina?", 0.88],
+        "2": ["Que ideia legal!", 0.75],
+        "3": ["Acho que seria divertido!", 0.60],
+        "4": ["Me convence a ir!", 0.45],
+        "5": ["Estou animado para ir."]
+    - -,
+    "15": -
+        "1": ["Posso te acompanhar.", 0.90],
+        "2": ["Vou te encontrar lá.", 0.80],
+        "3": ["Se precisar, me chame.", 0.65],
+        "4": ["Vou te ajudar a chegar.", 0.50],
+        "5": ["Vou te esperar na saída."]
+    - -,
+    "16": -
+        "1": ["Temos pão para a noite?", 0.95],
+        "2": ["Preciso comprar pão.", 0.80],
+        "3": ["Não temos pão hoje.", 0.65],
+        "4": ["Vou comprar pão agora.", 0.50],
+        "5": ["Qual tipo de pão você quer?""]
+    - -,
+    "17": -
+        "1": ["Qual o formulário correto?", 0.90],
+        "2": ["Confundo os dois também.", 0.80],
+        "3": ["Vou verificar no site.", 0.65],
+        "4": ["Talvez o e-mail seja mais fácil.", 0.50],
+        "5": ["Vou procurar as instruções."]
+    - -,
+    "18": -
+        "1": ["Desculpe pelo transtorno.", 0.95],
+        "2": ["Vamos nos encontrar terça.", 0.85],
+        "3": ["Acho que podemos resolver isso.", 0.70],
+        "4": ["Vou remarcar a reunião.", 0.55],
+        "5": ["Sinto muito pelo inconveniente."]
+    - -,
+    "19": -
+        "1": ["Vou na palestra quinta.", 0.98],
+        "2": ["Sim, confirmo a minha presença.", 0.90],
+        "3": ["Estou ansioso para a palestra.", 0.75],
+        "4": ["Vou te contar depois.", 0.60],
+        "5": ["Vou me preparar para a palestra."]
+    - -,
+    "20": -
+        "1": ["A prova fica para amanhã.", 0.95],
+        "2": ["Vou te lembrar da data.", 0.85],
+        "3": ["Aguarde, confirmando a data.", 0.70],
+        "4": ["Vou verificar o calendário.", 0.55],
+        "5": ["Agradeço a informação."]
+    - -
+-
+JSON
+<end_of_turn>

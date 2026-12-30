@@ -1,0 +1,3 @@
+,Jaccard (Baseline),Jaccard (VS simples),Jaccard (VS agressivo),Perplexity (Baseline),Perplexity (VS simples),Perplexity (VS agressivo),Self-Bleu (Baseline),Self-Bleu (VS simples),Self-Bleu (VS agressivo),Distinct-1 (Baseline),Distinct-1 (VS simples),Distinct-1 (VS agressivo),Distinct-2 (Baseline),Distinct-2 (VS simples),Distinct-2 (VS agressivo)
+Qwen/Qwen3.8-27B,0.4276,0.0334,0.0201,3.2838,6.216,6.2446,0.6305,0.283,0.3468,0.2418,0.4093,0.422,0.5518,0.8163,0.7775
+meta-models/Muse-Glimmer-30B,0.504,0.0596,0.0441,3.6345,6.8073,9.8997,0.6169,0.1631,0.1992,0.2725,0.4604,0.4389,0.526,0.8809,0.8655
